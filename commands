@@ -1,0 +1,508 @@
+1. GIT COMMANDS
+--------------
+
+Version and configuration
+-------------------------
+git --version
+git config --list
+git config --global user.name "Your Name"
+git config --global user.email "you@gmail.com"
+
+Repository
+----------
+git init
+git clone URL
+git status
+git remote -v
+git remote add origin https://github.com/username/repository.git
+git remote remove origin
+git remote rename origin upstream
+git remote set-url origin https://github.com/username/new-repository.git
+git remote show origin
+
+Stage, commit, push and pull
+----------------------------
+git add filename
+git add .
+git commit -m "Commit message"
+git push origin main
+git push -u origin main
+git pull origin main
+git fetch origin
+
+Branches and merging
+--------------------
+git branch
+git branch -a
+git branch -r
+git branch feature
+git checkout feature
+git checkout -b feature
+git switch main
+git switch -c feature
+git merge feature
+git branch -d feature
+git branch -D feature
+
+History, compare and undo
+-------------------------
+git log
+git log --oneline
+git diff
+git diff --staged
+git restore filename
+git restore --staged filename
+git reset --soft HEAD~1
+git reset --mixed HEAD~1
+git reset --hard HEAD~1
+git revert COMMIT_ID
+
+Stash, cherry-pick and patches
+------------------------------
+git stash
+git stash list
+git stash pop
+git cherry-pick COMMIT_ID
+git format-patch -1 HEAD
+git apply patch-file.patch
+git am patch-file.patch
+git remote prune origin
+
+Resolve a merge conflict
+------------------------
+git status
+# Open and edit the conflicting files
+git add .
+git commit -m "Resolved merge conflict"
+
+Typical GitHub upload workflow
+------------------------------
+cd project
+git init
+git add .
+git commit -m "Initial commit"
+git branch -M main
+git remote add origin https://github.com/username/repository.git
+git push -u origin main
+
+
+2. DOCKER COMMANDS
+------------------
+
+Version and image commands
+--------------------------
+docker --version
+docker info
+docker search nginx
+docker pull nginx
+docker images
+docker rmi nginx
+docker rmi -f IMAGE_ID
+docker build -t myapp .
+docker tag myapp username/myapp
+docker push username/myapp
+docker save -o app.tar myapp
+docker load -i app.tar
+
+Container commands
+------------------
+docker run nginx
+docker run -d nginx
+docker run -it ubuntu bash
+docker run --name web nginx
+docker run -d --name myweb -p 8080:80 nginx
+docker ps
+docker ps -a
+docker start CONTAINER_NAME
+docker stop CONTAINER_NAME
+docker restart CONTAINER_NAME
+docker pause CONTAINER_NAME
+docker unpause CONTAINER_NAME
+docker rename old_name new_name
+docker rm CONTAINER_NAME
+docker rm -f CONTAINER_NAME
+
+Inspect and troubleshoot
+------------------------
+docker logs CONTAINER_NAME
+docker logs -f CONTAINER_NAME
+docker inspect CONTAINER_NAME
+docker exec -it CONTAINER_NAME bash
+docker exec -it CONTAINER_NAME sh
+docker stats
+docker top CONTAINER_NAME
+docker port CONTAINER_NAME
+
+Network commands
+----------------
+docker network ls
+docker network create mynet
+docker network inspect mynet
+docker network connect mynet CONTAINER_NAME
+docker network disconnect mynet CONTAINER_NAME
+docker network rm mynet
+
+Volume commands
+---------------
+docker volume ls
+docker volume create myvolume
+docker volume inspect myvolume
+docker volume rm myvolume
+docker volume prune
+docker run -d --name db -v myvolume:/data redis
+
+Cleanup commands
+----------------
+docker container prune
+docker image prune
+docker volume prune
+docker network prune
+docker system prune
+docker system prune -a
+
+Dockerfile instructions
+-----------------------
+FROM          Base image
+WORKDIR       Working directory
+COPY          Copy files
+ADD           Add files
+RUN           Execute build command
+CMD           Default command
+ENTRYPOINT    Main executable
+EXPOSE        Document container port
+ENV           Set environment variable
+
+Example Dockerfile
+------------------
+FROM nginx:latest
+WORKDIR /usr/share/nginx/html
+COPY . .
+EXPOSE 80
+CMD ["nginx", "-g", "daemon off;"]
+
+Typical Docker workflow
+-----------------------
+docker pull nginx
+docker images
+docker run -d --name myweb -p 8080:80 nginx
+docker ps
+docker logs myweb
+docker exec -it myweb bash
+docker stop myweb
+docker start myweb
+docker rm -f myweb
+
+Open in browser: http://localhost:8080
+
+
+3. DOCKER COMPOSE COMMANDS
+--------------------------
+
+Check version
+-------------
+docker compose version
+
+Start, stop and manage services
+--------------------------------
+docker compose up
+docker compose up -d
+docker compose down
+docker compose ps
+docker compose images
+docker compose logs
+docker compose logs -f
+docker compose build
+docker compose pull
+docker compose restart
+docker compose stop
+docker compose start
+docker compose rm
+docker compose exec web bash
+docker compose config
+
+Scale a service
+---------------
+docker compose up -d --scale web=3
+
+Example docker-compose.yml
+--------------------------
+services:
+  web:
+    image: nginx:latest
+    ports:
+      - "8080:80"
+
+  db:
+    image: postgres:15
+    environment:
+      POSTGRES_USER: demo
+      POSTGRES_PASSWORD: demo
+      POSTGRES_DB: demo_db
+    volumes:
+      - db-data:/var/lib/postgresql/data
+
+volumes:
+  db-data:
+
+Typical Compose workflow
+------------------------
+mkdir compose-lab
+cd compose-lab
+# Create docker-compose.yml in this folder
+docker compose config
+docker compose up -d
+docker compose ps
+docker compose logs
+docker compose down
+
+Compose YAML keywords
+---------------------
+services       Define containers/services
+image          Image to use
+build          Build using a Dockerfile
+ports          Port mapping
+environment    Environment variables
+depends_on     Service dependency/start order
+volumes        Persistent storage
+networks       Container communication
+restart        Restart policy
+
+
+4. KUBERNETES AND MINIKUBE COMMANDS
+----------------------------------
+
+Minikube commands
+-----------------
+minikube version
+minikube start
+minikube start --driver=docker
+minikube status
+minikube stop
+minikube delete
+minikube dashboard
+minikube logs
+minikube update-check
+minikube service list
+minikube service myservice --url
+minikube tunnel
+
+kubectl basic commands
+----------------------
+kubectl version --client
+kubectl cluster-info
+kubectl get nodes
+kubectl get pods
+kubectl get pods -A
+kubectl get deployments
+kubectl get services
+kubectl get all
+kubectl get namespaces
+
+Pod commands
+------------
+kubectl run nginx --image=nginx
+kubectl get pods
+kubectl describe pod POD_NAME
+kubectl logs POD_NAME
+kubectl exec -it POD_NAME -- bash
+kubectl exec -it POD_NAME -- sh
+kubectl delete pod POD_NAME
+
+Deployment commands
+-------------------
+kubectl create deployment mynginx --image=nginx
+kubectl get deployments
+kubectl describe deployment mynginx
+kubectl scale deployment mynginx --replicas=3
+kubectl set image deployment/mynginx nginx=nginx:latest
+kubectl rollout status deployment/mynginx
+kubectl rollout history deployment/mynginx
+kubectl rollout undo deployment/mynginx
+kubectl delete deployment mynginx
+
+Service commands
+----------------
+kubectl expose deployment mynginx --type=NodePort --port=80 --target-port=80
+kubectl get services
+kubectl describe service mynginx
+kubectl port-forward svc/mynginx 8081:80
+minikube service mynginx --url
+kubectl delete service mynginx
+
+Apply and delete YAML
+---------------------
+kubectl apply -f deployment.yaml
+kubectl get deployments
+kubectl get pods
+kubectl describe deployment mynginx
+kubectl delete -f deployment.yaml
+
+Example deployment.yaml
+-----------------------
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mynginx
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: nginx
+  template:
+    metadata:
+      labels:
+        app: nginx
+    spec:
+      containers:
+      - name: nginx
+        image: nginx:latest
+        ports:
+        - containerPort: 80
+
+Troubleshooting commands
+------------------------
+kubectl get pods
+kubectl describe pod POD_NAME
+kubectl logs POD_NAME
+kubectl get deployments
+minikube status
+minikube logs
+kubectl get all
+kubectl exec -it POD_NAME -- sh
+
+Typical Minikube practical workflow
+-----------------------------------
+minikube start --driver=docker
+kubectl create deployment mynginx --image=nginx
+kubectl get deployments
+kubectl get pods
+kubectl scale deployment mynginx --replicas=3
+kubectl expose deployment mynginx --type=NodePort --port=80
+kubectl get services
+minikube service mynginx --url
+kubectl delete service mynginx
+kubectl delete deployment mynginx
+minikube stop
+
+
+5. NAGIOS COMMANDS (DOCKER-BASED LAB SETUP)
+-------------------------------------------
+
+Pull and run Nagios
+-------------------
+docker pull jasonrivers/nagios
+docker run -d --name nagiosdemo -p 8888:80 jasonrivers/nagios:latest
+
+Check and manage container
+--------------------------
+docker ps
+docker ps -a
+docker stop nagiosdemo
+docker start nagiosdemo
+docker restart nagiosdemo
+docker logs nagiosdemo
+docker logs -f nagiosdemo
+docker exec -it nagiosdemo bash
+docker rm -f nagiosdemo
+
+Check whether port 8888 is occupied (Windows CMD)
+-------------------------------------------------
+netstat -ano | findstr :8888
+
+Nagios web interface
+--------------------
+URL:      http://localhost:8888
+Username: nagiosadmin
+Password: nagios
+
+Nagios dashboard sections
+-------------------------
+Hosts          Monitor systems/hosts
+Services       Monitor services
+Alerts         View notifications
+Host Details   Check an individual host
+Service Details Check an individual service
+Alert History  View previous alerts
+
+Nagios troubleshooting
+----------------------
+Website not opening:
+  docker ps
+  docker logs nagiosdemo
+
+Container stopped:
+  docker start nagiosdemo
+
+Port unavailable (Windows CMD):
+  netstat -ano | findstr :8888
+
+Nagios process unavailable:
+  Check container status and logs.
+
+Host not appearing:
+  Check Hosts and Host Details in the Nagios dashboard.
+
+Live container logs:
+  docker logs -f nagiosdemo
+
+
+6. QUICK REVISION – MOST USED COMMANDS
+-------------------------------------
+
+GIT
+---
+git init
+git clone URL
+git status
+git add .
+git commit -m "message"
+git push origin main
+git pull origin main
+git branch
+git checkout -b feature
+git merge feature
+
+DOCKER
+------
+docker pull nginx
+docker images
+docker run -d -p 8080:80 nginx
+docker ps
+docker ps -a
+docker stop NAME
+docker start NAME
+docker logs NAME
+docker exec -it NAME bash
+docker rm -f NAME
+
+DOCKER COMPOSE
+--------------
+docker compose up -d
+docker compose down
+docker compose ps
+docker compose logs
+docker compose build
+docker compose pull
+docker compose restart
+docker compose exec web bash
+
+KUBERNETES
+----------
+minikube start
+minikube status
+kubectl get nodes
+kubectl get pods
+kubectl get deployments
+kubectl create deployment mynginx --image=nginx
+kubectl scale deployment mynginx --replicas=3
+kubectl expose deployment mynginx --type=NodePort --port=80
+kubectl describe pod POD_NAME
+kubectl delete deployment mynginx
+
+NAGIOS
+------
+docker pull jasonrivers/nagios
+docker run -d --name nagiosdemo -p 8888:80 jasonrivers/nagios:latest
+docker ps
+docker logs nagiosdemo
+docker stop nagiosdemo
